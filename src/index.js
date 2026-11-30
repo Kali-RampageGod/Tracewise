@@ -24,6 +24,26 @@ import { performDecisionAction } from './decisions/actions-glue';
 
 const resolver = new Resolver();
 
+// Fresh install: the database tables don't exist yet. Run pending migrations
+// once per container before any resolver runs. If it fails, carry on so the
+// resolver shows its own error.
+let migrationPromise = null;
+const ensureMigrated = () => {
+  if (!migrationPromise) {
+    migrationPromise = runAllMigrations().catch((e) => {
+      migrationPromise = null; // allow a retry on the next call
+      throw e;
+    });
+  }
+  return migrationPromise;
+};
+const originalDefine = resolver.define.bind(resolver);
+resolver.define = (name, fn) =>
+  originalDefine(name, async (req) => {
+    await ensureMigrated().catch(() => { });
+    return fn(req);
+  });
+
 const describe = (e) =>
   JSON.stringify(e, Object.getOwnPropertyNames(e)).slice(0, 1500);
 

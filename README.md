@@ -1,46 +1,76 @@
-# Forge Hello World
+# TraceWise
 
-This project contains a Forge app written in Javascript that displays `Hello World!` in a Jira project page. 
+**A Jira + Confluence + Rovo app that tells you if a release is safe to ship, and warns you when a work item breaks a decision your team already made.**
 
-See [developer.atlassian.com/platform/forge/](https://developer.atlassian.com/platform/forge) for documentation and tutorials explaining Forge.
+Built for Atlassian Codegeist 2026 on Forge.
 
-## Requirements
+## What it does
 
-See [Set up Forge](https://developer.atlassian.com/platform/forge/set-up-forge/) for instructions to get set up.
+- **Release confidence score (0-100):** Ready, At risk or Blocked, calculated by plain rules, never by AI guessing. Every deduction can be explained.
+- **Decision Memory:** reads team decisions from Confluence pages and flags Jira work items that may contradict them. A person confirms every conflict.
+- **Secret scanner:** finds leaked secrets (keys, tokens, connection strings) in Jira content. Only a redacted preview is shown.
+- **Release Gate:** per-project rules (release notes linked, overdue, blocked links, empty release, custom JQL rules).
+- **Rovo agent "Tracewise Release Advisor":** ask "Is our next release safe to ship?" and it answers from TraceWise results only.
 
-## Quick start
-- Install dependecies (inside root directory)
+## Install and test (for judges)
+
+Install link: **[Install TraceWise](https://developer.atlassian.com/console/install/df979358-8675-46fc-88c6-d99e04c2a1bc?signature=AYABeEL2pP3BQ47Mu4T72ghDclIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBcLULgvCouhEq9My1pQSXfwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDG%2BjdGWeVkMu0tiCUQIBEIA7PkI0eQ9bzDT%2B9KEc8y%2FhDlDGCemvs9n84Yden0JlfPStxJVkQIrt5EtCSjWF2tJQYGmJIb19dwIYzSoAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFVu32YubeZPi0rq8U7oY3GAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMBpAlyWEcGXxIKpCNAgEQgDvfUiWi6P47g8R8DgcWUlc63oU50EQ5EAMFSANI0O%2FGSOR1pnvO%2FMUiSTV5ZsdtgNR4DPjWKa6IKu35awAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAeKTAAJ7dDaLaGobV9DL3Z8AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzrCrQVfnuxeyWjGZkCARCAO12GnwE%2B0%2B6n%2BEMpOnBUPyj7ZMMs%2B4Lzps1GfnK4gAIoZZNndgjcmHHR1spw%2FHOLnKtYIEHlAOBcvn0QAgAAAAAMAAAQAAAAAAAAAAAAAAAAAPkBUBWfQMkpT3zHxEU2OO%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL0z3eg%2FTrJBJIgE2LnbUwe0yC8cbKlX8jPiRMyivZzx9hMyr%2BAwhAXP3dAwmHap10I3HGOhZgILqEoImrInznHQS0%3D&product=jira&product=confluence)**
+
+You need a Jira + Confluence site where you are admin. Rovo is needed only for step 8 (a Forge demo site has it: `forge site provision`).
+
+### Set up test data (about 3 minutes)
+
+A fresh site is empty, so create this first:
+
+1. In Jira, create a **Scrum** space (any name and key). Under **Releases**, create a version **v1.0** with a future date.
+2. In Confluence, create and publish a page titled **Decision: Use MySQL for the orders database** with this text:
+   `We will use MySQL for the orders database. Rationale: the team already runs MySQL and Forge SQL is MySQL-compatible.`
+3. Create and publish a second page titled **Engineering team rules**, one line each:
+   ```
+   We will use Forge SQL for storing all app data.
+   We will build the frontend with React and Atlaskit components.
+   We will require code review before every merge.
+   We will run automated tests before every release.
+   We will release new versions only on weekdays.
+   We will write all backend code in JavaScript.
+   We will store no secrets in Jira issues.
+   We will use semantic versioning for releases.
+   We will keep every API response under two seconds.
+   ```
+   (The matcher ranks decisions against each other, so it needs about 10 to work well.)
+4. In Jira, go to **Space settings → Apps → TraceWise** and click **Scan now**. Wait for "Done", click **Refresh**, and check "Decisions: 10 active".
+5. Create 3 work items:
+   - **Set up MongoDB for the orders database**, with description `Switch the orders database to MongoDB.` and **Fix version v1.0**
+   - **Fix login button color**
+   - **Add API credentials to config**, with description `AWS key: AKIAIOSFODNN7EXAMPLE` (AWS's public example key, not real)
+
+### Test it
+
+6. Open the space's **TraceWise** tab. Wait a few minutes. **Overview** shows the score and **Blocked** (a critical secret always blocks). **Findings** shows the secret (redacted), "No release notes linked", and the decision conflict.
+7. Open the MongoDB work item. The **TraceWise** panel shows the conflict with the MySQL decision. Click **Confirm conflict**, then check **Overview** again.
+8. Open Rovo, choose **Tracewise Release Advisor** (if you see two, use either), and ask: `Is the next release safe to ship in <your space key>?` and `What is blocking the release?`
+9. Back in **Findings**, click **Confirm rotated** on the secret and watch the score recover.
+
+## How the score works
+
+Start at 100, subtract points per open finding (low 2, medium 5, high 10, critical 25), capped per type. 80+ is Ready, 50-79 is At risk, below 50 is Blocked. A confirmed critical secret always means Blocked. Details: [docs/imp.md](docs/imp.md).
+
+## Results and limits
+
+Decision matching was measured on 10 decisions and 40 labeled issues: precision 0.85, recall 0.92. See [eval/RESULTS.md](eval/RESULTS.md).
+
+Limits: the eval data is synthetic and labeled by the author, the threshold is tuned for about 10 decisions, and there is no AI verification step yet.
+
+Decisions on the same Confluence page share the page title in scoring, so one page with many decisions can hide matches. Use a neutral page title, or one decision per page.
+
+## Develop
+
 ```
 npm install
-```
-- Install dependencies (inside of the `static/hello-world` directory)::
-```
-npm install
-```
-
-- Modify your app by editing the files in `static/hello-world/src/`.
-
-- Build your app (inside of the `static/hello-world` directory):
-```
-npm run build
-```
-
-- Deploy your app by running:
-```
+cd static/hello-world && npm install && npm run build && cd ../..
 forge deploy
-```
-
-- Install your app in an Atlassian site by running:
-```
 forge install
+node --test tests/*.test.js
 ```
 
-### Notes
-- Use the `forge deploy` command when you want to persist code changes.
-- Use the `forge install` command when you want to install the app on a new site.
-- Once the app is installed on a site, the site picks up the new app changes you deploy without needing to rerun the install command.
-
-## Support
-
-See [Get help](https://developer.atlassian.com/platform/forge/get-help/) for how to get help and provide feedback.
-
+Run `forge install --upgrade` after changing `manifest.yml` scopes or modules.
