@@ -211,6 +211,7 @@ const POLICY_LABELS = {
   flagEmptyRelease: 'Flag versions with no work items',
   blockOnCriticalIssue: 'An unfinished Highest or Blocker work item forces the verdict to Blocked',
   requireNoCriticalFindings: 'Open critical findings (such as a leaked secret) fail the gate',
+  flagOpenPullRequests: 'Flag done work items whose pull request is still open (needs GitHub or Bitbucket linked to Jira)',
 };
 
 function PolicyCard({ projectKey }) {

@@ -225,11 +225,11 @@ resolver.define('getReleases', async ({ payload }) => {
 });
 
 // Reads Jira now, applies the policy, saves findings and the score, returns the full verdict.
-resolver.define('runGate', async ({ payload }) => {
+resolver.define('runGate', async ({ payload, context }) => {
   try {
     const denied = await guard(payload.projectKey, 'BROWSE_PROJECTS');
     if (denied) return { error: denied };
-    return await gate.runGate(payload.projectKey, payload.versionId);
+    return await gate.runGate(payload.projectKey, payload.versionId, { cloudId: context && context.cloudId });
   } catch (e) {
     return { error: describe(e) };
   }

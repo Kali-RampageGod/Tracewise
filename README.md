@@ -9,7 +9,8 @@ Built for Atlassian Codegeist 2026 on Forge.
 - **Release confidence score (0-100):** Ready, At risk or Blocked, calculated by plain rules, never by AI guessing. Every deduction can be explained.
 - **Decision Memory:** reads team decisions from Confluence pages and flags Jira work items that may contradict them. A person confirms every conflict.
 - **Secret scanner:** finds leaked secrets (keys, tokens, connection strings) in Jira content. Only a redacted preview is shown.
-- **Release Gate:** per-project rules (release notes linked, overdue, blocked links, empty release, custom JQL rules).
+- **Release Gate:** per-project rules (release notes linked, overdue, blocked links, empty release, required statuses, custom JQL rules, and Done work whose pull request is still open).
+- **Delivery evidence (Teamwork Graph):** reads the pull requests linked to each Done work item. A Done item with a pull request still open is a High finding, so the release cannot be Ready. Merge the pull request and the finding clears.
 - **Rovo agent "Tracewise Release Advisor":** ask "Is our next release safe to ship?" and it answers from TraceWise results only.
 
 ## Install and test (for judges)
@@ -51,9 +52,11 @@ A fresh site is empty, so create this first:
 8. Open Rovo, choose **Tracewise Release Advisor** (if you see two, use either), and ask: `Is the next release safe to ship in <your space key>?` and `What is blocking the release?`
 9. Back in **Findings**, click **Confirm rotated** on the secret and watch the score recover.
 
+10. (Optional, needs GitHub or Bitbucket linked to Jira, for example the free "GitHub for Atlassian" app.) Create a work item, put it in a version, and mark it **Done**. Open a pull request whose title contains the work item key and leave it open. In **Release gate**, run the gate: "Done work is merged" fails with a High finding. Merge the pull request, wait a minute, and run the gate again: the finding clears.
+
 ## How the score works
 
-Start at 100, subtract points per open finding (low 2, medium 5, high 10, critical 25), capped per type. 80+ is Ready, 50-79 is At risk, below 50 is Blocked. A confirmed critical secret always means Blocked. Details: [docs/imp.md](docs/imp.md).
+Start at 100, subtract points per open finding (low 2, medium 5, high 10, critical 25), capped per type. 80+ is Ready, 50-79 is At risk, below 50 is Blocked. Two rules override the number: a confirmed critical secret always means Blocked, and a confirmed High or Critical finding keeps a release at At risk even if its score is 80 or more. Details: [docs/imp.md](docs/imp.md).
 
 ## Results and limits
 
@@ -62,6 +65,8 @@ Decision matching was measured on 10 decisions and 40 labeled issues: precision 
 Limits: the eval data is synthetic and labeled by the author, the threshold is tuned for about 10 decisions, and there is no AI verification step yet.
 
 Decisions on the same Confluence page share the page title in scoring, so one page with many decisions can hide matches. Use a neutral page title, or one decision per page.
+
+Delivery evidence limits: it uses the Teamwork Graph, which Atlassian lists as a Preview API, so installing needs an organization admin to approve graph access. It only sees pull requests that Jira has linked (the work item key must be in the branch or pull request title), and only those the person opening the gate may see. It checks up to 40 Done work items per run and refreshes when a person opens the Release gate tab, not in the background. If the graph cannot be read, the gate says so and keeps the earlier result instead of passing the release.
 
 ## Develop
 

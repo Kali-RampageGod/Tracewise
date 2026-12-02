@@ -3,6 +3,7 @@ import sql from '@forge/sql';
 import { createHash } from 'crypto';
 import { newId } from '../id';
 import { normalizePolicy } from './policy';
+import { isProtected } from './protect';
 
 export async function loadPolicy(projectKey) {
   const r = await sql
@@ -37,10 +38,11 @@ async function event(findingId, type, from, to) {
 
 // Makes the stored gate findings of one release equal to `findings`.
 // New or reopened ones are opened, ones no longer present are resolved. Safe to run twice.
-export async function syncFindings(projectKey, releaseId, findings) {
+// opts.protect: a Set of issue keys whose delivery findings must stay open when not re-found.
+export async function syncFindings(projectKey, releaseId, findings, opts = {}) {
   const rel = String(releaseId);
   const existing = await sql
-    .prepare("SELECT id, fingerprint, status FROM findings WHERE project_key = ? AND type = 'gate' AND release_id = ?")
+    .prepare("SELECT id, fingerprint, status, detail FROM findings WHERE project_key = ? AND type = 'gate' AND release_id = ?")
     .bindParams(projectKey, rel)
     .execute();
   const byFp = new Map(existing.rows.map((r) => [r.fingerprint, r]));
@@ -74,6 +76,7 @@ export async function syncFindings(projectKey, releaseId, findings) {
 
   for (const row of existing.rows) {
     if (seen.has(row.fingerprint) || row.status !== 'open') continue;
+    if (isProtected(row.detail, opts.protect)) continue;
     await sql
       .prepare("UPDATE findings SET status = 'resolved', resolved_at = CURRENT_TIMESTAMP WHERE id = ?")
       .bindParams(row.id)

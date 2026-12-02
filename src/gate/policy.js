@@ -12,10 +12,11 @@ export const DEFAULT_POLICY = {
   blockOnCriticalIssue: true,       // an unfinished Highest/Blocker item forces the verdict to Blocked
   requireNoCriticalFindings: true,  // open critical findings (for example a secret) fail the gate
   requiredStatuses: [],             // empty: "done" means the Done status category. Else only these statuses pass.
+  flagOpenPullRequests: true,       // a done work item whose pull request is still open is a problem (Teamwork Graph)
   customRules: [],                  // each: { name, jql, severity }. A work item that matches is a problem.
 };
 
-const BOOLS = ['requireReleaseNotes', 'flagBlockedLinks', 'flagOverdue', 'flagEmptyRelease', 'blockOnCriticalIssue', 'requireNoCriticalFindings'];
+const BOOLS = ['requireReleaseNotes', 'flagBlockedLinks', 'flagOverdue', 'flagEmptyRelease', 'blockOnCriticalIssue', 'requireNoCriticalFindings', 'flagOpenPullRequests'];
 export const POLICY_KEYS = Object.keys(DEFAULT_POLICY);
 
 // The id comes from the JQL, so editing a rule closes the findings of the old version of it.

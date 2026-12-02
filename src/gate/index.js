@@ -3,9 +3,10 @@ import { makeGateRunner } from './runner';
 import { listVersions, readIssues, readRelatedWork, checkPage, readRuleIssues } from './jira';
 import { loadPolicy, syncFindings, trackedReleases, countCritical } from './store';
 import { assessRelease, getHistory } from '../score/store';
+import { readDelivery } from '../delivery/twg';
 
 export const gate = makeGateRunner({
-  listVersions, readIssues, readRelatedWork, checkPage, loadPolicy, syncFindings, readRuleIssues, countCritical,
+  listVersions, readIssues, readRelatedWork, checkPage, loadPolicy, syncFindings, readRuleIssues, countCritical, readDelivery,
   assess: assessRelease, getHistory,
 });
 

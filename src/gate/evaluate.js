@@ -4,6 +4,8 @@
 // issues:   Jira issues with fields summary, status, priority, issuetype, issuelinks
 // notes:    { links: [{ title, url, pageId|null }], pageState: { [pageId]: 'ok'|'missing'|'unverified' } }
 // truncated: true when more work items exist than were read
+import { classify, MAX_ITEMS } from '../delivery/shape.js';
+
 const PRIORITY_SEVERITY = {
   blocker: 4, critical: 4, highest: 4,
   major: 3, high: 3,
@@ -49,7 +51,14 @@ const ownerId = (issue) => {
   return (f.assignee && f.assignee.accountId) || (f.reporter && f.reporter.accountId) || null;
 };
 
-export function evaluateGate({ version, issues, truncated = false, notes, policy, now = new Date(), rules = [], criticalOpen = null }) {
+// Done work items whose pull requests are worth checking (remediation items made by Tracewise are left out).
+export const deliveryCandidates = (issues, policy) =>
+  issues
+    .filter((i) => !(((i.fields && i.fields.labels) || []).includes('tracewise')))
+    .filter((i) => isDone(i, policy.requiredStatuses || []))
+    .map((i) => ({ key: i.key, id: String(i.id) }));
+
+export function evaluateGate({ version, issues, truncated = false, notes, policy, now = new Date(), rules = [], criticalOpen = null, delivery = null }) {
   const required = policy.requiredStatuses || [];
   // Remediation issues made by Tracewise (label "tracewise") are the to-do for a finding that
   // already costs points. Counting them again would penalize one problem twice.
@@ -205,7 +214,53 @@ export function evaluateGate({ version, issues, truncated = false, notes, policy
       : { key: `rule:${rule.id}`, label: rule.name, status: 'fail', detail: `${n}${r.truncated ? '+' : ''} work item${n > 1 ? 's' : ''} match` });
   }
 
-  // 7. Open critical findings elsewhere (a leaked secret, say). They already count in the score;
+  // 7. Done work whose code is not merged: pull requests linked to done work items, read from the Teamwork Graph.
+  if (policy.flagOpenPullRequests) {
+    const done = issues.filter((i) => isDone(i, required));
+    if (!delivery || !delivery.available) {
+      checks.push({ key: 'delivery', label: 'Done work is merged', status: 'skipped',
+        detail: (delivery && delivery.reason) || 'Pull request data is refreshed when a person opens the Release gate tab.' });
+    } else if (done.length === 0) {
+      checks.push({ key: 'delivery', label: 'Done work is merged', status: 'skipped', detail: 'No done work items to check' });
+    } else {
+      const unknown = new Set(delivery.unknown || []);
+      let bad = 0;
+      let withPr = 0;
+      for (const i of done) {
+        const e = (delivery.byKey || {})[i.key];
+        if (!e) continue;
+        withPr++;
+        const kind = classify(e);
+        if (kind === 'ok') continue;
+        bad++;
+        const n = e.open + e.draft;
+        findings.push({
+          ...base, key: `delivery:${kind === 'unmerged' ? 'open' : 'declined'}:${i.key}`, sourceId: String(i.id),
+          severity: kind === 'unmerged' ? 3 : 2,
+          title: clip(kind === 'unmerged'
+            ? `${i.key} is done, but ${n} pull request${n > 1 ? 's are' : ' is'} still open`
+            : `${i.key} is done, but its pull request${e.declined > 1 ? 's were' : ' was'} declined, not merged`, 255),
+          detail: { kind: 'delivery', issueKey: i.key, state: kind === 'unmerged' ? 'open' : 'declined',
+            open: e.open, draft: e.draft, merged: e.merged, declined: e.declined,
+            ownerAccountId: ownerId(i), ...vInfo },
+        });
+      }
+      const none = done.filter((i) => !(delivery.byKey || {})[i.key] && !unknown.has(i.key)).length;
+      checks.push(bad > 0
+        ? { key: 'delivery', label: 'Done work is merged', status: 'fail', detail: `${bad} done work item${bad > 1 ? 's have' : ' has'} code that is not merged` }
+        : { key: 'delivery', label: 'Done work is merged', status: 'pass',
+          detail: `${withPr} done work item${withPr === 1 ? ' has' : 's have'} merged or closed pull requests; ${none} ha${none === 1 ? 's' : 've'} no linked pull request visible to you` });
+      if (unknown.size > 0) {
+        checks.push({ key: 'delivery_partial', label: 'Pull requests were checked for every done work item', status: 'warn',
+          detail: `${unknown.size} done work item${unknown.size > 1 ? 's' : ''} could not be checked (limit ${MAX_ITEMS} per run, no access, or no answer). Earlier results for them are kept. ` +
+            [...unknown].slice(0, 3).map((k) => `${k}: ${(delivery.reasons || {})[k] || 'no reason given'}.`).join(' ') });
+      }
+    }
+  } else {
+    checks.push({ key: 'delivery', label: 'Done work is merged', status: 'skipped', detail: 'Turned off in policy' });
+  }
+
+  // 8. Open critical findings elsewhere (a leaked secret, say). They already count in the score;
   //    this row makes them visible in the gate. It adds no finding of its own.
   if (policy.requireNoCriticalFindings && criticalOpen != null) {
     checks.push(criticalOpen === 0
