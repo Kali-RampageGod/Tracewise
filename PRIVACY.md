@@ -11,8 +11,8 @@ Tracewise is a Forge app for Jira and Confluence. It helps teams judge release r
 
 ## What Tracewise reads
 - Jira: work items, their descriptions, comments, links, versions and statuses in projects where the app is used, plus the display name of an item's assignee.
+- Pull requests: when a person opens the Release gate, Tracewise asks the Atlassian Teamwork Graph, as that person, for the state (open, draft, merged or declined) of pull requests linked to Done work items. It stores only the work item key and the state, never pull request titles, links or code.
 - Confluence: the text of pages that use the decision template, in spaces where decisions are recorded.
-
 ## What Tracewise stores
 Stored in Forge SQL, a database that belongs to your own installation:
 - Decisions found on Confluence pages (page id, title, version, decision text and status).
@@ -29,7 +29,7 @@ Stored in Forge SQL, a database that belongs to your own installation:
 - The Rovo advisor and the MCP tools are read-only and apply the same checks.
 
 ## Logs
-- Tracewise writes technical logs for troubleshooting. They contain counts, ids and error codes, not secrets or page content.
+- Tracewise writes technical logs for troubleshooting. They contain project and work item identifiers, counts, and error messages. They never contain issue or page content, or secrets.
 - Site admins can view, download or turn off the vendor's log access in Atlassian Administration.
 
 ## Retention and deletion
