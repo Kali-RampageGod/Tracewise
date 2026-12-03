@@ -1,0 +1,496 @@
+/* TraceWise theme. Uses Atlassian tokens with light fallbacks. */
+.tw {
+    --tw-surface: var(--ds-surface, #fff);
+    --tw-raised: var(--ds-surface-raised, #fff);
+    --tw-sunken: var(--ds-background-neutral, #f1f2f4);
+    --tw-border: var(--ds-border, #dcdfe4);
+    --tw-text: var(--ds-text, #172b4d);
+    --tw-subtle: var(--ds-text-subtle, #626f86);
+    --tw-link: var(--ds-link, #0c66e4);
+    --tw-brand: var(--ds-background-brand-bold, #0c66e4);
+    --tw-ready: var(--ds-icon-success, #1f845a);
+    --tw-risk: var(--ds-icon-warning, #b38600);
+    --tw-blocked: var(--ds-icon-danger, #c9372c);
+    --tw-ready-bg: var(--ds-background-success, #dcfff1);
+    --tw-risk-bg: var(--ds-background-warning, #fff7d6);
+    --tw-blocked-bg: var(--ds-background-danger, #ffeceb);
+    --tw-radius: 8px;
+    color: var(--tw-text);
+    font: 14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 16px;
+}
+
+.tw h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.tw-muted {
+    color: var(--tw-subtle);
+    font-size: 13px;
+}
+
+.tw a {
+    color: var(--tw-link);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tw a:hover {
+    text-decoration: underline;
+}
+
+.tw code {
+    background: var(--tw-sunken);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+/* cards */
+.tw-card {
+    background: var(--tw-raised);
+    border: 1px solid var(--tw-border);
+    border-radius: var(--tw-radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 1px rgba(9, 30, 66, .08);
+}
+
+.tw-card-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.tw-row {
+    border-top: 1px solid var(--tw-border);
+    padding: 10px 0;
+}
+
+.tw-row:first-of-type {
+    border-top: 0;
+}
+
+/* tabs */
+.tw-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--tw-border);
+    margin-bottom: 16px;
+}
+
+.tw-tab {
+    background: none;
+    border: 0;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: var(--tw-subtle);
+    font: inherit;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+}
+
+.tw-tab:hover {
+    color: var(--tw-text);
+}
+
+.tw-tab--on {
+    color: var(--tw-link);
+    border-bottom-color: var(--tw-link);
+}
+
+/* buttons + inputs */
+.tw-btn {
+    background: var(--tw-sunken);
+    color: var(--tw-text);
+    border: 0;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 0 6px 6px 0;
+}
+
+.tw-btn:hover {
+    filter: brightness(.95);
+}
+
+.tw-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.tw-btn--primary {
+    background: var(--tw-brand);
+    color: #fff;
+}
+
+.tw-btn--danger {
+    background: var(--tw-blocked-bg);
+    color: var(--tw-blocked);
+}
+
+.tw-input,
+.tw-select {
+    background: var(--tw-surface);
+    color: var(--tw-text);
+    border: 1px solid var(--tw-border);
+    border-radius: 4px;
+    padding: 6px 8px;
+    font: inherit;
+}
+
+.tw-input:focus,
+.tw-select:focus {
+    outline: 2px solid var(--tw-link);
+    outline-offset: -1px;
+}
+
+/* badges */
+.tw-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--tw-sunken);
+    color: var(--tw-subtle);
+}
+
+.tw-badge--ready,
+.tw-badge--low {
+    background: var(--tw-ready-bg);
+    color: var(--tw-ready);
+}
+
+.tw-badge--at_risk,
+.tw-badge--medium {
+    background: var(--tw-risk-bg);
+    color: var(--tw-risk);
+}
+
+.tw-badge--blocked,
+.tw-badge--critical,
+.tw-badge--high {
+    background: var(--tw-blocked-bg);
+    color: var(--tw-blocked);
+}
+
+/* skeleton loader */
+.tw-skel {
+    height: 14px;
+    border-radius: 4px;
+    margin: 8px 0;
+    background: linear-gradient(90deg, var(--tw-sunken) 25%, var(--tw-border) 50%, var(--tw-sunken) 75%);
+    background-size: 200% 100%;
+    animation: tw-shimmer 1.2s infinite;
+}
+
+@keyframes tw-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* score gauge */
+.tw-hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.tw-gauge {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    flex: none;
+}
+
+.tw-gauge svg {
+    transform: rotate(-90deg);
+}
+
+.tw-gauge-track {
+    stroke: var(--tw-sunken);
+}
+
+.tw-gauge-bar {
+    transition: stroke-dashoffset .8s ease;
+}
+
+.tw-gauge-bar--ready {
+    stroke: var(--tw-ready);
+}
+
+.tw-gauge-bar--at_risk {
+    stroke: var(--tw-risk);
+}
+
+.tw-gauge-bar--blocked {
+    stroke: var(--tw-blocked);
+}
+
+.tw-gauge-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.tw-gauge-num small {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tw-subtle);
+    margin-top: 4px;
+}
+
+.tw-verdict {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.tw-verdict--ready {
+    color: var(--tw-ready);
+}
+
+.tw-verdict--at_risk {
+    color: var(--tw-risk);
+}
+
+.tw-verdict--blocked {
+    color: var(--tw-blocked);
+}
+
+.tw-pts {
+    display: inline-block;
+    min-width: 38px;
+    text-align: center;
+    margin-right: 8px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    background: var(--tw-blocked-bg);
+    color: var(--tw-blocked);
+}
+
+/* segmented toggle + callouts */
+.tw-seg {
+    display: inline-flex;
+    background: var(--tw-sunken);
+    border-radius: 6px;
+    padding: 2px;
+    margin-bottom: 12px;
+}
+
+.tw-seg button {
+    background: none;
+    border: 0;
+    padding: 4px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 500;
+    color: var(--tw-subtle);
+}
+
+.tw-seg button.on {
+    background: var(--tw-raised);
+    color: var(--tw-text);
+    box-shadow: 0 1px 2px rgba(9, 30, 66, .2);
+}
+
+.tw-note {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    background: var(--tw-risk-bg);
+    border-left: 3px solid var(--tw-risk);
+}
+
+.tw-actions {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.tw-actions .tw-btn {
+    margin: 0;
+}
+
+.tw-err {
+    color: var(--tw-blocked);
+    margin-top: 6px;
+}
+
+/* decisions + issue panel */
+.tw-quote {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.tw-flag {
+    border-left: 4px solid var(--tw-risk);
+}
+
+.tw-why {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: var(--tw-sunken);
+}
+
+.tw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0;
+}
+
+/* release gate */
+.tw-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 6px 0;
+}
+
+.tw-ico {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--tw-sunken);
+    color: var(--tw-subtle);
+}
+
+.tw-ico--pass {
+    background: var(--tw-ready-bg);
+    color: var(--tw-ready);
+}
+
+.tw-ico--fail {
+    background: var(--tw-blocked-bg);
+    color: var(--tw-blocked);
+}
+
+.tw-ico--warn {
+    background: var(--tw-risk-bg);
+    color: var(--tw-risk);
+}
+
+.tw-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.tw-stat b {
+    display: block;
+    font-size: 20px;
+}
+
+.tw-spark {
+    width: 100%;
+    max-width: 420px;
+    height: 70px;
+}
+
+.tw-spark path {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tw-spark--ready path,
+.tw-spark--ready circle {
+    stroke: var(--tw-ready);
+    fill: var(--tw-ready);
+}
+
+.tw-spark--at_risk path,
+.tw-spark--at_risk circle {
+    stroke: var(--tw-risk);
+    fill: var(--tw-risk);
+}
+
+.tw-spark--blocked path,
+.tw-spark--blocked circle {
+    stroke: var(--tw-blocked);
+    fill: var(--tw-blocked);
+}
+
+.tw-spark path {
+    fill: none !important;
+}
+
+/* settings */
+.tw-opt {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+.tw-opt input {
+    margin-top: 4px;
+    accent-color: var(--tw-brand);
+}
+
+.tw-opt input:disabled+span {
+    opacity: .6;
+}
+
+.tw-field {
+    margin: 12px 0 4px;
+}
+
+.tw-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.tw-rule {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 6px 0;
+}
+
+.tw-health {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 8px 0 12px;
+}
+
+.tw-tile {
+    background: var(--tw-sunken);
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.tw-tile b {
+    display: block;
+    font-size: 18px;
+}
