@@ -759,21 +759,28 @@ function DecisionActions({ f, projectKey, onDone }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
+  const [note, setNote] = useState(null);
   const run = (action, extra) => {
     setBusy(true);
+    setNote(null);
     setErr(null);
     invoke('decisionAction', { projectKey, findingId: f.findingId, action, ...extra })
-      .then((r) => { if (r.error) setErr(r.error); else onDone(); })
+      .then((r) => {
+        if (r.error) { setErr(r.error); return; }
+        if (action === 'confirm') setNote('Conflict confirmed. It now counts in full toward the release score.');
+        onDone();
+      })
       .catch((e) => setErr(errText(e)))
       .finally(() => setBusy(false));
   };
   if (!mode) {
     return (
       <div style={{ marginTop: 8 }}>
-        <button disabled={busy} onClick={() => run('confirm')}>Confirm conflict</button>{' '}
+        {!f.confirmed && <button disabled={busy} onClick={() => run('confirm')}>{busy ? 'Confirming…' : 'Confirm conflict'}</button>}{' '}
         <button onClick={() => setMode('dismiss')}>Dismiss</button>{' '}
         <button onClick={() => setMode('amend')}>Amend</button>{' '}
         <button onClick={() => setMode('supersede')}>Supersede</button>
+        {note && <div role="status" style={{ color: '#216e4e', marginTop: 4 }}>{note}</div>}
         {err && <div style={{ color: '#c9372c' }}>Error: {err}</div>}
       </div>
     );
@@ -817,7 +824,9 @@ function IssuePanel({ projectKey, issueId }) {
         ) : (
           <div key={f.findingId} className="tw-card tw-flag">
             <div className="tw-chips">
-              <Badge kind="at_risk">May contradict</Badge>
+              {f.confirmed
+                ? <Badge kind="blocked">Confirmed conflict</Badge>
+                : <Badge kind="at_risk">May contradict</Badge>}
               <span className="tw-muted">
                 {f.decidedAt ? 'Decided ' + String(f.decidedAt).slice(0, 10) : 'Decided'}
                 {f.scope ? ' · scope: ' + f.scope : ''}

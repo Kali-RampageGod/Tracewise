@@ -22,3 +22,15 @@ test('bad detail or missing decision is handled', () => {
     assert.equal(r.length, 1);
     assert.equal(r[0].restricted, true);
 });
+
+test('a confirmed finding is marked confirmed, an unclear one is not', () => {
+    const rows = [
+        { ...f('a', 'd1', 5), evidence_confidence: 100 },
+        { ...f('b', 'd1', 4), evidence_confidence: 60 },
+        { ...f('c', 'd1', 3) },
+    ];
+    const r = shapeIssueFlags(rows, [dec], new Map([['page:10', 'ok']]));
+    assert.equal(r.find((x) => x.findingId === 'a').confirmed, true);
+    assert.equal(r.find((x) => x.findingId === 'b').confirmed, false);
+    assert.equal(r.find((x) => x.findingId === 'c').confirmed, false);
+});

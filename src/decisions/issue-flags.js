@@ -26,6 +26,8 @@ export function shapeIssueFlags(findings, decisions, access) {
             pageTitle: d.page_title,
             shared: Array.isArray(detail.shared) ? detail.shared : [],
             score: Number(detail.score) || 0,
+            // 80 and up counts in full (a person confirmed it). Below that it counts a quarter.
+            confirmed: Number(f.evidence_confidence) >= 80,
         });
     }
     return flags.sort((a, b) => b.score - a.score);

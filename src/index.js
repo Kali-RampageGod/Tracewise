@@ -164,7 +164,7 @@ resolver.define('getIssueFlags', async ({ payload, context }) => {
     if (denied) return { error: denied };
     const f = await sql
       .prepare(
-        `SELECT id, title, detail FROM findings
+        `SELECT id, title, detail, evidence_confidence FROM findings
           WHERE project_key = ? AND type = 'decision_conflict' AND status = 'open'
             AND source_type = 'jira_issue' AND source_id = ? LIMIT 20`
       )
