@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">Tracewise</title>
+  <desc id="d">Tracewise: explainable release confidence for Jira, Confluence and Rovo. A gauge shows a score of 95, Ready.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1F3A"/>
+      <stop offset="1" stop-color="#17407A"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#57D9A3"/>
+      <stop offset="1" stop-color="#4C9AFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="20" fill="url(#bg)"/>
+  <g opacity="0.07" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 260 H1280 M0 200 H1280 M0 140 H1280 M0 80 H1280"/>
+    <path d="M160 0 V320 M320 0 V320 M480 0 V320 M640 0 V320 M800 0 V320 M960 0 V320 M1120 0 V320"/>
+  </g>
+  <g font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="72" y="130" font-size="68" font-weight="700" fill="#FFFFFF">Tracewise</text>
+    <text x="74" y="176" font-size="26" fill="#C9DDF7">Explainable release confidence for Jira, Confluence and Rovo</text>
+    <g font-size="17" font-weight="600" fill="#FFFFFF">
+      <rect x="74" y="212" width="174" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.14"/>
+      <text x="161" y="236" text-anchor="middle">Decision Memory</text>
+      <rect x="260" y="212" width="170" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.14"/>
+      <text x="345" y="236" text-anchor="middle">Secret Sentinel</text>
+      <rect x="442" y="212" width="140" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.14"/>
+      <text x="512" y="236" text-anchor="middle">Release Gate</text>
+      <rect x="594" y="212" width="160" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.14"/>
+      <text x="674" y="236" text-anchor="middle">Rovo advisor</text>
+    </g>
+    <text x="74" y="286" font-size="16" fill="#9FB8D9">Built on Atlassian Forge. No external servers. Codegeist 2026.</text>
+  </g>
+  <g transform="translate(1030 160)">
+    <circle r="92" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="18"/>
+    <circle r="92" fill="none" stroke="url(#arc)" stroke-width="18" stroke-linecap="round"
+            stroke-dasharray="549 578" transform="rotate(-90)"/>
+    <g font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#FFFFFF">
+      <text y="14" font-size="56" font-weight="700">95</text>
+      <text y="44" font-size="18" fill="#57D9A3" font-weight="600">Ready</text>
+    </g>
+  </g>
+</svg>

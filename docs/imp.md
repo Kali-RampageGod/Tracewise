@@ -140,7 +140,7 @@ Cleanup behavior:
 - The "Clear scanned secrets" button on the settings page deletes all scanned secret findings.
 
 Limits:
-- Scans happen only when you run a scan. There is no automatic trigger yet.
+- Scans run when a work item changes and in an hourly reconcile. Confluence pages are scanned by the hourly reconcile or the Scan now button.
 - Removing a secret from Jira does not make it safe. Jira keeps issue history, so a real key must still be rotated.
 - Regex can miss unusual secrets and can flag lookalikes.
 

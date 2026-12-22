@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-labelledby="t d">
+  <title id="t">How findings take points off the score</title>
+  <desc id="d">Points per finding by severity: low 2, medium 5, high 10, critical 25. Evidence confidence of 80 or more counts fully, 40 to 79 counts 25 percent, below 40 counts nothing. Caps per type: secret 60, decision conflict 30, release gate 40, other 30.</desc>
+  <rect width="960" height="380" rx="16" fill="#F7F8FA" stroke="#DCDFE4"/>
+  <g font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#172B4D">
+    <text x="40" y="52" font-size="24" font-weight="700">How findings take points off</text>
+    <text x="40" y="78" font-size="15" fill="#44546F">Every open finding costs points by severity, scaled by how sure we are it is real, and limited by a cap per type.</text>
+
+    <text x="40" y="118" font-size="16" font-weight="700">Points per finding</text>
+    <g font-size="15">
+      <text x="40" y="154">Low</text>
+      <rect x="120" y="138" width="29" height="22" rx="4" fill="#4C9AFF"/>
+      <text x="158" y="155" font-weight="700">2</text>
+      <text x="40" y="190">Medium</text>
+      <rect x="120" y="174" width="72" height="22" rx="4" fill="#4C9AFF"/>
+      <text x="201" y="191" font-weight="700">5</text>
+      <text x="40" y="226">High</text>
+      <rect x="120" y="210" width="144" height="22" rx="4" fill="#E2740F"/>
+      <text x="273" y="227" font-weight="700">10</text>
+      <text x="40" y="262">Critical</text>
+      <rect x="120" y="246" width="360" height="22" rx="4" fill="#C9372C"/>
+      <text x="489" y="263" font-weight="700">25</text>
+    </g>
+
+    <text x="560" y="118" font-size="16" font-weight="700">How much it counts</text>
+    <g font-size="15">
+      <rect x="560" y="138" width="360" height="30" rx="6" fill="#DFFCF0" stroke="#1F845A"/>
+      <text x="574" y="158"><tspan font-weight="700">Confidence 80 or more:</tspan> counts 100%</text>
+      <rect x="560" y="178" width="360" height="30" rx="6" fill="#FFF7D6" stroke="#946F00"/>
+      <text x="574" y="198"><tspan font-weight="700">Confidence 40 to 79:</tspan> counts 25%</text>
+      <rect x="560" y="218" width="360" height="30" rx="6" fill="#EFF1F4" stroke="#8590A2"/>
+      <text x="574" y="238"><tspan font-weight="700">Confidence below 40:</tspan> counts 0%</text>
+    </g>
+
+    <text x="40" y="312" font-size="16" font-weight="700">Cap per type (the most one kind of problem can take off)</text>
+    <g font-size="15" font-weight="600">
+      <rect x="40" y="326" width="190" height="32" rx="16" fill="#FFFFFF" stroke="#8590A2"/>
+      <text x="135" y="347" text-anchor="middle">Secret: 60</text>
+      <rect x="244" y="326" width="230" height="32" rx="16" fill="#FFFFFF" stroke="#8590A2"/>
+      <text x="359" y="347" text-anchor="middle">Decision conflict: 30</text>
+      <rect x="488" y="326" width="200" height="32" rx="16" fill="#FFFFFF" stroke="#8590A2"/>
+      <text x="588" y="347" text-anchor="middle">Release gate: 40</text>
+      <rect x="702" y="326" width="160" height="32" rx="16" fill="#FFFFFF" stroke="#8590A2"/>
+      <text x="782" y="347" text-anchor="middle">Other: 30</text>
+    </g>
+  </g>
+</svg>

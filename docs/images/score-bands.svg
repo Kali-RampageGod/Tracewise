@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" role="img" aria-labelledby="t d">
+  <title id="t">How the release band is chosen</title>
+  <desc id="d">Scores below 50 are Blocked, 50 to 79 are At risk, 80 to 100 are Ready. A confirmed critical secret always means Blocked. A confirmed High or Critical finding caps Ready at At risk.</desc>
+  <rect width="960" height="330" rx="16" fill="#F7F8FA" stroke="#DCDFE4"/>
+  <g font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="40" y="52" font-size="24" font-weight="700" fill="#172B4D">How the band is chosen</text>
+    <text x="40" y="78" font-size="15" fill="#44546F">Score = 100 minus the points of open findings. The band follows the score, with two safety overrides.</text>
+    <rect x="40" y="110" width="440" height="64" rx="10" fill="#C9372C"/>
+    <rect x="480" y="110" width="240" height="64" fill="#F5CD47"/>
+    <rect x="720" y="110" width="200" height="64" rx="10" fill="#1F845A"/>
+    <rect x="480" y="110" width="20" height="64" fill="#F5CD47"/>
+    <rect x="700" y="110" width="40" height="64" fill="#1F845A"/>
+    <rect x="700" y="110" width="20" height="64" fill="#F5CD47"/>
+    <text x="260" y="150" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Blocked</text>
+    <text x="600" y="150" font-size="22" font-weight="700" fill="#172B4D" text-anchor="middle">At risk</text>
+    <text x="820" y="150" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ready</text>
+    <g font-size="14" fill="#44546F" text-anchor="middle">
+      <text x="40" y="198">0</text>
+      <text x="480" y="198">50</text>
+      <text x="720" y="198">80</text>
+      <text x="920" y="198">100</text>
+    </g>
+    <rect x="40" y="224" width="430" height="82" rx="10" fill="#FFFFFF" stroke="#DCDFE4"/>
+    <text x="58" y="250" font-size="15" font-weight="700" fill="#C9372C">Override 1: always Blocked</text>
+    <text x="58" y="274" font-size="14" fill="#172B4D">A confirmed critical secret blocks the release,</text>
+    <text x="58" y="293" font-size="14" fill="#172B4D">whatever the score is.</text>
+    <rect x="490" y="224" width="430" height="82" rx="10" fill="#FFFFFF" stroke="#DCDFE4"/>
+    <text x="508" y="250" font-size="15" font-weight="700" fill="#946F00">Override 2: never Ready</text>
+    <text x="508" y="274" font-size="14" fill="#172B4D">A confirmed High or Critical finding keeps the release</text>
+    <text x="508" y="293" font-size="14" fill="#172B4D">at At risk, even with a score of 80 or more.</text>
+  </g>
+</svg>
