@@ -201,7 +201,7 @@ app:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  id: ari:cloud:ecosystem::app/df979358-8675-46fc-88c6-d99e04c2a1bc
+  id: ari:cloud:ecosystem::app/4fda5f6c-9b6c-441f-9f85-fb23d8f84119
   rovo:
     tag: twise
     description: Explainable release readiness - score, open findings, decisions
